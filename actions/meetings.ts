@@ -26,7 +26,7 @@ export type UserMeetings = Prisma.BookingGetPayload<{
   },
 }>
 
-export async function getUserMeetings() {
+async function getUserMeetings() {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
@@ -112,6 +112,7 @@ export const cancelMeeting = createSafeAction(
     const calendar = google.calendar({ version: "v3", auth: oauthClient });
 
     try {
+      // delete meeting from Google Calendar
       await calendar.events.delete({
         calendarId: "primary",
         eventId: meeting.googleEventId,
@@ -120,7 +121,7 @@ export const cancelMeeting = createSafeAction(
       throw new Error("Failed to delete event from Google Calendar:", error);
     }
 
-    // Delete the meeting from the database
+    // delete meeting from database
     await db.booking.delete({
       where: { 
         id: bookingId,

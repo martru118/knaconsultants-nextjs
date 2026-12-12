@@ -45,7 +45,9 @@ async function getUserEvents(username: string) {
           isPrivate: false,
         },
         orderBy: {
-          createdAt: "desc",
+          bookings: {
+            _count: "desc"
+          }
         },
         select: {
           id: true,

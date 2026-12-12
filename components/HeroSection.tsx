@@ -36,8 +36,7 @@ export function HeroSection() {
               <div className="mt-12 md:mt-16">
                 <div className="bg-background rounded-(--radius) relative mx-auto overflow-hidden border border-transparent shadow-lg shadow-black/10 ring-1 ring-black/10">
                   <img
-                    className="-scale-x-100 object-cover"
-                    loading="lazy"
+                    className="object-cover"
                     alt={hero.image.alt}
                     src={hero.image.url}
                   />

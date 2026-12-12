@@ -41,8 +41,13 @@ export async function createBooking(bookingData: MeetingSchemaType) {
         start: {dateTime: bookingStart.toISOString()},
         end: {dateTime: bookingEnd.toISOString()},
         attendees: [
-          {email: meetingData.email},
-          {email: event.user.email},
+          { // guest details
+            email: meetingData.email
+          },
+          { // organizer details
+            email: event.user.email,
+            responseStatus: "accepted"
+          },
         ],
         conferenceData: {
           createRequest: {

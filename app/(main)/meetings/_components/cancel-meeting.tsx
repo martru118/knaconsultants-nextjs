@@ -20,7 +20,7 @@ export default function CancelMeetingButton({meetingId}: CancelMeetingProps) {
   return (
     <div className="flex flex-col gap-1">
       <Button variant="destructive" onClick={handleCancel} disabled={loading}>
-        {loading ? "Canceling..." : "Cancel Meeting"}
+        {loading ? "Cancelling..." : "Cancel Meeting"}
       </Button>
     </div>
   )

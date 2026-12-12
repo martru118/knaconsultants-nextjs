@@ -59,7 +59,7 @@ export function Navbar() {
                 aria-label="home"
                 className="flex items-center space-x-2"
               >
-                <Logo size={42} />
+                <Logo size={40} />
               </Link>
 
               {/* Mobile navbar hamburger button */}
